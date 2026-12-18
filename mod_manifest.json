@@ -1,0 +1,23 @@
+{
+  "id": "SpireAdvisorAiOnline",
+  "name": "SpireAdvisor AI Online",
+  "author": "Commit-Cafe",
+  "description": "AI teammates for co-op runs, made smooth and clean: runs CoopBots' combat search on a background thread so frames no longer freeze while bots decide, hides the gold route line on the map, and adds an optional (off by default, F4) SpireAdvisor hint that frames the recommended next room with its probability. Requires CoopBots. Advice only; never clicks anything.",
+  "version": "1.0.0",
+  "has_pck": false,
+  "has_dll": true,
+  "affects_gameplay": true,
+  "dependencies": [
+    {
+      "id": "CoopBots",
+      "min_version": "0.41.0"
+    }
+  ],
+  "optional_dependencies": [
+    {
+      "id": "SpireAdvisor",
+      "min_version": "1.7.4"
+    }
+  ],
+  "min_game_version": "0.114.0"
+}

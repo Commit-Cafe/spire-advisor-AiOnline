@@ -1,0 +1,10 @@
+# 构建产物
+bin/
+obj/
+dist/
+.vs/
+*.user
+# 本地部署脚本不进仓库
+local/
+deploy_local.py
+deploy_saao_local.py

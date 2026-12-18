@@ -1,0 +1,15 @@
+{
+  "enabled": true,
+
+  "async_solver": true,
+  "solve_budget_cap_ms": 250,
+  "solve_max_nodes_cap": 0,
+  "frame_probe": true,
+  "window_seconds": 5,
+
+  "hide_route_line": true,
+  "route_hint_enabled": false,
+  "hotkey": "F4",
+  "remember_toggle": true,
+  "show_reminder": true
+}
