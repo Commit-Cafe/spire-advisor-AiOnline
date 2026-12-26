@@ -197,7 +197,7 @@ internal static class AdvisorBridge
 		return names.All(actual.Contains);
 	}
 
-	private static Assembly? LoadedAssembly(string name)
+	internal static Assembly? LoadedAssembly(string name)
 	{
 		foreach (Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
 		{

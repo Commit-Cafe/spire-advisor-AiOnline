@@ -25,6 +25,9 @@ AI 最推荐的下一个房间和它的概率。你永远是自己点，模组�
 2. **出牌不卡**（本模组）：后台求解。
 3. **干净的地图**（本模组）：隐藏金色路线。
 4. **下一个房间推荐**（本模组 + SpireAdvisor）：默认关闭，F4 切换。
+5. **单人局里让 AI 接手**（本模组 + SpireAdvisor）：在单人局里按 SpireAdvisor 的自动爬塔键（默认 F10）把操作交给 AI，再按收回。
+   它只在单人局内有效，联机对局里打不开，见[单人局里让 AI 接手](#单人局里让-ai-接手)。
+6. **顶栏胜率只在 AI 接手时显示**（本模组 + SpireAdvisor）：你自己打的时候，SpireAdvisor 顶栏上的“胜率”不再出现。
 
 ## 安装
 
@@ -38,9 +41,9 @@ AI 最推荐的下一个房间和它的概率。你永远是自己点，模组�
 |---|---|---|---|
 | Co-op Bots（CoopBots） | 0.41.0 | [GitHub Release v0.41.0](https://github.com/imbalilang/STS2-Co-op_Bots/releases/tag/v0.41.0) 里的 `CoopBots-v0.41.0.zip` | 必需 |
 | RitsuLib | 0.6.16 | [GitHub Release v0.6.16](https://github.com/BAKAOLC/STS2-RitsuLib/releases/tag/v0.6.16) 里的 `STS2.RitsuLib.0.6.16.github.zip` | 必需（CoopBots 的前置） |
-| SpireAdvisor | 1.7.4 | [GitHub Release v1.7.4](https://github.com/YuuLuo/spire-advisor/releases/tag/v1.7.4) 里的 `SpireAdvisor-v1.7.4-STS2-v0.114.0.zip` | 可选，只为选路推荐 |
-| SpireNet 模型权重 | 每个角色一个 `.pt` | [spirenet Releases](https://github.com/YuuLuo/spirenet/releases) | 可选，只为选路推荐 |
-| **SpireAdvisor AI Online**（本模组） | 1.0.0 | 本仓库 Releases | — |
+| SpireAdvisor | 1.7.4 | [GitHub Release v1.7.4](https://github.com/YuuLuo/spire-advisor/releases/tag/v1.7.4) 里的 `SpireAdvisor-v1.7.4-STS2-v0.114.0.zip` | 可选，为选路推荐和单人局的 AI 接手 |
+| SpireNet 模型权重 | 每个角色一个 `.pt` | [spirenet Releases](https://github.com/YuuLuo/spirenet/releases) | 可选，为选路推荐和 AI 接手 |
+| **SpireAdvisor AI Online**（本模组） | 1.1.0 | 本仓库 Releases | — |
 
 **第 1 步：装 CoopBots 和 RitsuLib。** 两个压缩包的结构不一样：
 
@@ -48,11 +51,12 @@ AI 最推荐的下一个房间和它的概率。你永远是自己点，模组�
   `CoopBots-v0.41.0.zip` 的 SHA-256 是 `69380223f0c90347e340279b7ff47f561a466eb2c803633f7493587034806791`。
 - `STS2.RitsuLib.0.6.16.github.zip` 里没有顶层文件夹，先在 `mods` 下新建 `STS2-RitsuLib` 文件夹，再把压缩包里的内容全部解压进去。
 
-  进游戏后在「模组配置」里确认两者都已启用。CoopBots 0.41.1 也标称支持 v0.114.0，但本模组没有在它上面验证过，请用 0.41.0。
+  进游戏后主菜单右下角会写着“已加载 N 个模组”，数量对得上就说明两者都启用了（没装 BaseLib 时主菜单里没有「模组配置」这一项）。
+  CoopBots 0.41.1 也标称支持 v0.114.0，但本模组没有在它上面验证过，请用 0.41.0。
 
-**第 2 步（可选）：装 SpireAdvisor 和模型权重。** 想要地图推荐才需要。下载对应游戏 v0.114.0 的 SpireAdvisor 1.7.4，
+**第 2 步（可选）：装 SpireAdvisor 和模型权重。** 想要地图推荐、或者在单人局里让 AI 接手才需要。下载对应游戏 v0.114.0 的 SpireAdvisor 1.7.4，
 按它的[说明](https://github.com/YuuLuo/spire-advisor#readme)放进游戏并放入模型权重。
-你打算用哪个角色当房主，就放哪个角色的权重；六个原版角色（铁甲战士、静默猎手、故障机器人、储君、亡灵契约师、愚者）都有。
+你打算用哪个角色当房主、让 AI 用哪个角色爬塔，就放哪个角色的权重；六个原版角色（铁甲战士、静默猎手、故障机器人、储君、亡灵契约师、愚者）都有。
 SpireAdvisor 会在游戏启动时自动拉起本地的 Python 推理服务，第一次需要安装 PyTorch，可能要一到三分钟。
 
 **第 3 步：装本模组。** 从 Releases 下载 `SpireAdvisorAiOnline-vX.Y.Z.zip`，把压缩包里的 `mods` 文件夹解压到游戏目录
@@ -71,7 +75,7 @@ SpireAdvisor 会在游戏启动时自动拉起本地的 Python 推理服务，�
       SpireAdvisorAiOnline.json
 ```
 
-启动游戏，在「模组配置」里确认 `SpireAdvisor AI Online` 已启用。
+启动游戏，主菜单右下角的“已加载 N 个模组”比装之前多一个，就说明 `SpireAdvisor AI Online` 已启用。
 
 ## 怎么玩
 
@@ -88,6 +92,25 @@ SpireAdvisor 会在游戏启动时自动拉起本地的 Python 推理服务，�
 
 只有一个房间可走时显示“自动 100%”。带着药水时，模型的候选里还有“弃药 / 用药”，本模组只取概率最高的“前往”动作，
 所以方框一定落在房间上；几个房间的百分比加起来可能不到 100%。
+
+### 单人局里让 AI 接手
+
+需要装好 SpireAdvisor 和所用角色的模型权重。自动爬塔的按键以 SpireAdvisor 配置里的 `autoplay_key` 为准，它默认是 F10。
+
+| 场景 | 结果 |
+|---|---|
+| 单人局进行中，按 **F10** | AI 接手操作。屏幕顶部提示“自动爬塔：开 · 再按 F10 收回操作”，顶栏出现“胜率” |
+| 再按 **F10** | 收回操作。提示“自动爬塔：关”，顶栏胜率消失 |
+| 这一局打完、放弃或退出 | 自动爬塔自动关闭，不会留到下一局 |
+| 联机对局、多人大厅、主菜单里按 F10 | 打不开，提示“当前不是单人局，自动爬塔没有开启” |
+| 你自己打的单人局 | 顶栏不显示“胜率”；想看 AI 的判断，可以按 F8 打开 SpireAdvisor 的 HUD 面板 |
+
+两点后果：
+
+- SpireAdvisor 的“结算后自动开新局”和“启动就开自动爬塔”（`autoplay_enabled`）在本模组开着时都不起作用：
+  自动爬塔在单人局之外一律是关的，AI 不会自己去主菜单开新档，也就不会接着打“继续游戏”里那一局。
+  想让 AI 连着打，每局开始后按一次 F10；或者把下面配置里的 `autoplay_solo_only` 设为 `false`，恢复 SpireAdvisor 原来的行为。
+- AI 只会用六个原版角色的模型。所用角色没有对应权重时，SpireAdvisor 会暂停自动爬塔。
 
 ## 配置
 
@@ -106,11 +129,15 @@ SpireAdvisor 会在游戏启动时自动拉起本地的 Python 推理服务，�
 | `hotkey` | `"F4"` | 切换键，填 Godot 的 `Key` 枚举名 |
 | `remember_toggle` | `true` | 记住游戏里切换的结果，下次启动沿用；`false` 则每次启动都是关闭 |
 | `show_reminder` | `true` | 地图上常驻的那行提示 |
+| `autoplay_solo_only` | `true` | SpireAdvisor 的自动爬塔只在单人局内有效：联机对局、大厅、主菜单里打不开，离开打开它的那一局后自动关闭 |
+| `winrate_only_with_autoplay` | `true` | SpireAdvisor 的顶栏“胜率”只在 AI 接手时显示；`false` 则沿用它自己的开关（`show_topbar_winrate`） |
 
 ## 排障
 
 日志在 `%LOCALAPPDATA%\SpireAdvisorAiOnline\SpireAdvisorAiOnline.log`，游戏日志 `godot.log` 里也有同样的行。
 启动时应该能看到 `ready. Hotkey: F4 toggles the next-room hint in co-op runs.`，以及上面几行“补丁已安装”。
+装了 SpireAdvisor 的话，还应该有“自动爬塔的范围限制已安装”和“顶栏胜率的开关已安装”两行；
+进游戏后各有一行“……开始工作”，表示这两个补丁在运行时确实被调用了。
 
 | 现象 | 先看什么 |
 |---|---|
@@ -120,6 +147,8 @@ SpireAdvisor 会在游戏启动时自动拉起本地的 Python 推理服务，�
 | 日志里写着“CoopBots 的内部结构和预期不一致” | CoopBots 的版本不是 0.41.0。机器人仍能玩，但出牌可能卡顿 |
 | 机器人不出牌、回合结束不了 | 多半是开了会新增卡牌 / 遗物的角色或玩法模组，见下 |
 | 进战斗的第一两帧卡一下 | 是游戏在加载战斗房间，单机里也有，和机器人无关 |
+| 单人局里按 F10，没有出现“自动爬塔：开” | 先看 SpireAdvisor 配置里的 `autoplay_key` 是不是 F10（被改成别的就按它配的键）；再看本模组日志有没有“自动爬塔的范围限制已安装”和“开始工作” |
+| 自己打的单人局里，顶栏还有“胜率” | 本模组日志里应有“顶栏胜率的开关已安装”和“开始工作”。没有的话，把 SpireAdvisor 配置里的 `show_topbar_winrate` 设为 `false` |
 
 ## 已知限制
 
@@ -128,7 +157,10 @@ SpireAdvisor 会在游戏启动时自动拉起本地的 Python 推理服务，�
 - **联机带 AI 时，请关掉会新增卡牌、遗物、药水的角色或玩法模组**（例如 Watcher）。
   CoopBots 的主求解器遇到模组内容会整场退到弱 AI，弱 AI 打需要做选择的模组牌时还可能卡住，之后所有机器人都不再行动。
 - **选路推荐只给房主**，而且房主要用六个原版角色之一（SpireAdvisor 只有这六个角色的模型）。
-- 推荐、隐藏路线、后台求解都只在“你是房主”的联机对局里生效；单人局完全不受影响。
+- 推荐、隐藏路线、后台求解都只在“你是房主”的联机对局里生效。单人局里本模组只管 SpireAdvisor 的自动爬塔（划范围、控制顶栏胜率），
+  没装 SpireAdvisor 时单人局完全不受影响。
+- 自动爬塔的范围限制用的是 SpireAdvisor 1.7.4 的内部结构（`AutoPlay.Tick`、`TopBarWinRate.Sync`、`AdvisorLoop` 里的私有字段），
+  对不上时只停用这一项，并在日志里写明该怎么办。
 - 推荐是 SpireAdvisor 模型的原始动作概率，不是通关率。有药水时房间概率之和小于 100%。
 - 真人联机时，所有真人需要安装相同版本的 CoopBots（它的作者的要求）。
 - 其它 AI 席位在推荐模型里统一按“没有待处理决策”编码，模型不知道队友投了哪个房间。
@@ -146,6 +178,12 @@ SpireAdvisor 会在游戏启动时自动拉起本地的 Python 推理服务，�
   本模组在“联机房主局 + 开关打开”时逐一放行，并且只放行选路：`Scanner.Scan` 开头的人数判断（transpiler）、
   `RunContext.SeatScreen` / `SeatStatusBits`（原本直接抛异常）、`Highlighter.Set`（强制画，且只保留概率最高的“前往”动作）。
   `Scanner.BuildDecision` 的前缀保证地图没打开时什么都不枚举。
+- **自动爬塔的范围**：`SpireAdvisor.Game.AutoPlay.Tick` 前缀。这个方法每帧被调用、开头就读 `Enabled`，所以不管是切换键、
+  它的 F11 面板还是配置把自动爬塔打开的，只要当前不是单人局（`RunManager.NetService.Type` 不是 `Singleplayer`），
+  或者已经不是打开它的那一局（`RunState` 换了对象），就把 `Enabled` 改回 false、调用它的 `ResetPending()`，
+  再让它刷新一下后台保活、HUD 和设置面板里的开关。
+- **顶栏胜率**：`SpireAdvisor.Ui.TopBarWinRate.Sync` 前缀。AI 没接手时把参数“在单人局里”改成 false，
+  SpireAdvisor 就按“不在单人局”处理，把那一块藏起来。
 
 ## 构建
 
@@ -185,15 +223,22 @@ probability. It never clicks anything for you.
    [Co-op Bots v0.41.0](https://github.com/imbalilang/STS2-Co-op_Bots/releases/tag/v0.41.0) — extract its `CoopBots` folder into the game's
    `mods` directory — and its requirement [RitsuLib v0.6.16](https://github.com/BAKAOLC/STS2-RitsuLib/releases/tag/v0.6.16)
    (`STS2.RitsuLib.0.6.16.github.zip` has no top-level folder: create `mods\STS2-RitsuLib` and extract everything into it).
-   Enable both in the in-game mod config.
+   Start the game: the main menu's bottom-right corner reads "已加载 N 个模组" (N mods loaded); the count going up by two means both are enabled
+   (without BaseLib the main menu has no mod-config screen).
 2. *Optional, for the route hint:* install [SpireAdvisor v1.7.4](https://github.com/YuuLuo/spire-advisor/releases/tag/v1.7.4)
    (the build for game v0.114.0) and drop the model weights for your character, from
    [spirenet releases](https://github.com/YuuLuo/spirenet/releases), where SpireAdvisor's README says.
 3. Download `SpireAdvisorAiOnline-vX.Y.Z.zip` from Releases and extract its `mods` folder into the game directory
-   (next to `SlayTheSpire2.exe`). Enable the mod in the in-game mod config.
+   (next to `SlayTheSpire2.exe`). Start the game: the "已加载 N 个模组" count in the main menu's bottom-right corner goes up by one.
 
 **Play:** Multiplayer → Create → in the lobby use the CoopBots panel to add bots and pick their characters → start.
 Press **F4** in a co-op run to toggle the route hint.
+
+**Solo runs (v1.1):** with SpireAdvisor installed, press its auto-play key (default **F10**) inside a solo run to hand control to the AI;
+press again to take it back. It cannot be switched on in co-op, the multiplayer lobby or the main menu, and it turns itself off when
+you leave the run. So SpireAdvisor's "auto-restart after run" and start-with-auto-play options have no effect while this mod is enabled
+(set `autoplay_solo_only` to `false` to restore them). SpireAdvisor's top-bar win rate shows only while the AI is playing;
+press F8 to open its HUD panel if you want to watch its candidate actions.
 
 **Known limits:** turn off gameplay/character mods that add cards or relics while playing with bots, otherwise CoopBots
 falls back to a weak AI and may hang; the hint is host-only and needs a vanilla character as the host; the mod checks the

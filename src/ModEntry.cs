@@ -11,7 +11,7 @@ namespace SpireAdvisorAiOnline;
 [ModInitializer("Init")]
 public static class ModEntry
 {
-	internal const string Version = "1.0.0";
+	internal const string Version = "1.1.0";
 
 	private const string HarmonyId = "SpireAdvisorAiOnline";
 
@@ -53,7 +53,8 @@ public static class ModEntry
 				$"SpireAdvisorAiOnline {Version} init: enabled={ModConfig.Enabled} asyncSolver={ModConfig.AsyncSolver} budgetCapMs={ModConfig.SolveBudgetCapMs} "
 				+ $"nodesCap={ModConfig.SolveMaxNodesCap} frameProbe={ModConfig.FrameProbe} window={ModConfig.WindowSeconds}s"
 				+ $" | hideRouteLine={ModConfig.HideRouteLine} routeHint={(ModConfig.RouteHintEnabled ? "on" : "off")} hotkey={ModConfig.Hotkey}"
-				+ $" rememberToggle={ModConfig.RememberToggle} showReminder={ModConfig.ShowReminder}");
+				+ $" rememberToggle={ModConfig.RememberToggle} showReminder={ModConfig.ShowReminder}"
+				+ $" | autoplaySoloOnly={ModConfig.AutoPlaySoloOnly} winRateOnlyWithAutoPlay={ModConfig.WinRateOnlyWithAutoPlay}");
 			if (!ModConfig.Enabled)
 			{
 				ModLog.Info("已按配置停用，未安装任何补丁。");
@@ -117,6 +118,8 @@ public static class ModEntry
 				{
 					ModLog.Warn("SpireAdvisor 的选路推荐不可用，原因见上面的日志；AI 队友和隐藏金色路线不受影响。");
 				}
+				// SpireAdvisor 在场：再给它的自动爬塔划范围。和选路推荐互不影响，所以不放进 AdvisorBridge。
+				AutoPlayScope.Install(_harmony);
 			}
 		}
 		catch (Exception exception)
@@ -292,7 +295,7 @@ public static class ModEntry
 	{
 		try
 		{
-			ToastUi.Tick(delta);
+			ToastUi.Tick();
 			PollHotkey();
 			UpdateReminder();
 		}

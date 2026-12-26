@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Godot;
 using MegaCrit.Sts2.Core.Nodes;
 
@@ -17,7 +18,11 @@ internal static class ToastUi
 
 	private static Label? _reminder;
 
-	private static double _remaining;
+	/// <summary>
+	/// toast 到这个时刻收起来（Stopwatch 计时）。按时刻判断而不是累加帧间隔：
+	/// 收起的检查有两个每帧调用点（对局里的 NRun._Process、SpireAdvisor 的 AutoPlay.Tick），累加会把时间扣两遍。
+	/// </summary>
+	private static long _hideAt;
 
 	private static string? _lastReminder;
 
@@ -30,7 +35,7 @@ internal static class ToastUi
 			{
 				_toast.Text = text;
 				_toast.Visible = true;
-				_remaining = VisibleSeconds;
+				_hideAt = Stopwatch.GetTimestamp() + (long)(VisibleSeconds * Stopwatch.Frequency);
 			}
 		}
 		catch (Exception exception)
@@ -63,18 +68,18 @@ internal static class ToastUi
 		}
 	}
 
-	/// <summary>每帧调用：toast 到点收起来。</summary>
-	internal static void Tick(double delta)
+	/// <summary>每帧调用：toast 到点收起来。对局里由 NRun._Process 调，主菜单和大厅里没有 NRun，由 AutoPlayScope 调。</summary>
+	internal static void Tick()
 	{
-		if (_remaining <= 0.0 || _toast == null || !GodotObject.IsInstanceValid(_toast))
+		if (_toast == null || !GodotObject.IsInstanceValid(_toast) || !_toast.Visible)
 		{
 			return;
 		}
-		_remaining -= delta;
-		if (_remaining <= 0.0)
+		if (Stopwatch.GetTimestamp() < _hideAt)
 		{
-			_toast.Visible = false;
+			return;
 		}
+		_toast.Visible = false;
 	}
 
 	private static void EnsureCreated()

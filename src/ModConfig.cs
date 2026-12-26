@@ -43,6 +43,14 @@ internal static class ModConfig
 	/// <summary>游戏里切换"下一个房间推荐"的按键。</summary>
 	internal static Key Hotkey = Key.F4;
 
+	// ---------- SpireAdvisor 的自动爬塔（单人局） ----------
+
+	/// <summary>SpireAdvisor 的自动爬塔只在单人局内有效：联机对局、大厅、主菜单里打不开，离开打开它的那一局后自动关闭。</summary>
+	internal static bool AutoPlaySoloOnly = true;
+
+	/// <summary>SpireAdvisor 的顶栏"胜率"只在自动爬塔接手时显示；为 false 时沿用它自己的开关（show_topbar_winrate）。</summary>
+	internal static bool WinRateOnlyWithAutoPlay = true;
+
 	private static readonly Dictionary<string, JsonElement> Values = new Dictionary<string, JsonElement>();
 
 	private static string? _path;
@@ -77,6 +85,8 @@ internal static class ModConfig
 			RouteHintEnabled = RememberToggle && Bool("route_hint_enabled", false);
 			ShowReminder = Bool("show_reminder", ShowReminder);
 			Hotkey = ParseKey(Text("hotkey"), Hotkey);
+			AutoPlaySoloOnly = Bool("autoplay_solo_only", AutoPlaySoloOnly);
+			WinRateOnlyWithAutoPlay = Bool("winrate_only_with_autoplay", WinRateOnlyWithAutoPlay);
 		}
 		catch (Exception exception)
 		{
